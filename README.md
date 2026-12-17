@@ -1,5 +1,7 @@
 # Agenda de Exames de Imagem
 
+[![CI](https://github.com/Emanuel-Almada/agenda-exames/actions/workflows/ci.yml/badge.svg)](https://github.com/Emanuel-Almada/agenda-exames/actions/workflows/ci.yml)
+
 Sistema web para uma clínica de **diagnóstico por imagem** organizar a agenda de exames:
 ressonância magnética, tomografia, raio-X, ultrassonografia, mamografia e densitometria.
 
