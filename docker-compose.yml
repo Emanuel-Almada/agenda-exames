@@ -1,0 +1,42 @@
+# Sobe tudo com um comando: docker compose up --build
+# Front-end: http://localhost:4200  |  API: http://localhost:8080
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: agenda_exames
+      MYSQL_USER: agenda
+      MYSQL_PASSWORD: agenda123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3306:3306"
+    volumes:
+      - dados-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uagenda", "-pagenda123"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_URL: jdbc:mysql://mysql:3306/agenda_exames
+      DB_USUARIO: agenda
+      DB_SENHA: agenda123
+      JWT_SECRET: troque-este-segredo-em-producao-com-32-caracteres
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+volumes:
+  dados-mysql:

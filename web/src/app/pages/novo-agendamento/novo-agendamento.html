@@ -1,0 +1,73 @@
+<h1>Novo agendamento</h1>
+
+<form class="painel" [formGroup]="form" (ngSubmit)="salvar()">
+  <div class="grade">
+    <label>
+      Paciente *
+      <select formControlName="pacienteId">
+        <option [ngValue]="null" disabled>Selecione…</option>
+        @for (p of pacientes(); track p.id) {
+          <option [ngValue]="p.id">{{ p.nome }}</option>
+        }
+      </select>
+      <small class="suave">Não encontrou? <a routerLink="/pacientes">Cadastre o paciente</a>.</small>
+    </label>
+
+    <label>
+      Exame *
+      <select formControlName="tipoExame">
+        <option [ngValue]="null" disabled>Selecione…</option>
+        @for (t of tipos(); track t.codigo) {
+          <option [ngValue]="t.codigo">{{ t.descricao }} ({{ t.duracaoMinutos }} min)</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Data *
+      <input type="date" formControlName="data" [min]="hoje" />
+    </label>
+  </div>
+
+  <fieldset class="horarios">
+    <legend>Horário *</legend>
+    @if (horarios() === null) {
+      <p class="suave">Escolha o exame e a data para ver os horários livres.</p>
+    } @else {
+      @for (h of horarios(); track h) {
+        <button
+          type="button"
+          class="horario"
+          [class.escolhido]="form.controls.hora.value === h"
+          [attr.aria-pressed]="form.controls.hora.value === h"
+          (click)="escolherHora(h)"
+        >
+          {{ h }}
+        </button>
+      } @empty {
+        <p class="suave">Sem horários livres neste dia (a clínica não abre aos domingos).</p>
+      }
+    }
+  </fieldset>
+
+  @if (infoTipo()?.permiteContraste) {
+    <label class="em-linha">
+      <input type="checkbox" formControlName="comContraste" />
+      Exame com contraste
+    </label>
+  }
+
+  <label>
+    Observações
+    <textarea formControlName="observacoes" rows="3" placeholder="Ex.: jejum de 8 horas, alergias, claustrofobia…"></textarea>
+  </label>
+
+  @if (erro()) {
+    <p class="alerta erro" role="alert">{{ erro() }}</p>
+  }
+
+  <div class="botoes">
+    <a routerLink="/agenda" class="botao secundario">Voltar</a>
+    <button type="submit" class="primario" [disabled]="salvando()">Agendar exame</button>
+  </div>
+</form>

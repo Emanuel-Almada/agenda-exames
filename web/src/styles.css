@@ -1,0 +1,65 @@
+/* Estilos globais: cores, formulários, botões e tabelas usados em todas as telas. */
+:root {
+  --cor-primaria: #0e7c86;
+  --cor-primaria-escura: #0b4f57;
+  --cor-fundo: #f3f6f7;
+  --cor-superficie: #ffffff;
+  --cor-borda: #d7e0e2;
+  --cor-texto: #1d2b2e;
+  --cor-texto-suave: #5c6f73;
+  --cor-perigo: #b3261e;
+  --cor-sucesso: #1e7b3c;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+a { color: var(--cor-primaria); }
+code { background: var(--cor-fundo); padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+
+label { display: grid; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+label.em-linha { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+input, select, textarea {
+  font: inherit; font-weight: 400; padding: 0.5rem 0.65rem; border: 1px solid var(--cor-borda);
+  border-radius: 6px; background: #fff; color: var(--cor-texto);
+}
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--cor-primaria); outline-offset: 1px;
+}
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: var(--cor-perigo); }
+input[type='checkbox'] { width: 1.1rem; height: 1.1rem; accent-color: var(--cor-primaria); }
+
+button, .botao {
+  font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 6px;
+  border: 1px solid transparent; cursor: pointer; text-decoration: none; display: inline-block;
+}
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.primario { background: var(--cor-primaria); color: #fff; }
+.primario:hover:not(:disabled) { background: var(--cor-primaria-escura); }
+.secundario { background: var(--cor-superficie); color: var(--cor-texto); border-color: var(--cor-borda); }
+.secundario:hover { border-color: var(--cor-primaria); }
+.perigo { background: var(--cor-superficie); color: var(--cor-perigo); border-color: #ecc8c5; }
+.perigo:hover { background: #fdf0ef; }
+
+.painel { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: 10px; padding: 1.25rem; }
+.suave { color: var(--cor-texto-suave); }
+.alerta { padding: 0.65rem 0.9rem; border-radius: 6px; margin: 0.75rem 0; font-size: 0.9rem; }
+.alerta.erro { background: #fdecea; color: var(--cor-perigo); }
+.alerta.sucesso { background: #e8f5ec; color: var(--cor-sucesso); }
+.campo-erro { color: var(--cor-perigo); font-weight: 500; }
+
+.etiqueta { font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 999px; margin-left: 0.35rem; font-weight: 600; }
+.etiqueta.contraste { background: #fff4e0; color: #8a5300; }
+.status { font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+.status[data-status='AGENDADO'] { background: #eef2ff; color: #3446a3; }
+.status[data-status='CONFIRMADO'] { background: #e3f4f5; color: var(--cor-primaria-escura); }
+.status[data-status='REALIZADO'] { background: #e8f5ec; color: var(--cor-sucesso); }
+.status[data-status='CANCELADO'] { background: #eceff0; color: var(--cor-texto-suave); }
+
+.tabela-rolavel { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.65rem 1rem; border-bottom: 1px solid var(--cor-borda); }
+th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--cor-texto-suave); background: var(--cor-fundo); }
+tbody tr:last-child td { border-bottom: none; }

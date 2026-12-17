@@ -1,0 +1,89 @@
+<section class="cabecalho">
+  <h1>Pacientes</h1>
+  <button type="button" class="primario" (click)="novo()">+ Novo paciente</button>
+</section>
+
+<input
+  type="search"
+  class="busca"
+  placeholder="Buscar por nome…"
+  [value]="busca()"
+  (input)="pesquisar($any($event.target).value)"
+  aria-label="Buscar paciente por nome"
+/>
+
+@if (sucesso()) {
+  <p class="alerta sucesso" role="status">{{ sucesso() }}</p>
+}
+@if (erro()) {
+  <p class="alerta erro" role="alert">{{ erro() }}</p>
+}
+
+@if (formularioAberto()) {
+  <form class="painel formulario" [formGroup]="form" (ngSubmit)="salvar()">
+    <h2>{{ editando() ? 'Editar paciente' : 'Novo paciente' }}</h2>
+    <div class="grade">
+      <label class="largo">
+        Nome completo *
+        <input formControlName="nome" />
+        @if (invalido('nome')) { <small class="campo-erro">Informe o nome.</small> }
+      </label>
+      <label>
+        CPF *
+        <input formControlName="cpf" placeholder="000.000.000-00" />
+        @if (invalido('cpf')) { <small class="campo-erro">Digite os 11 números do CPF.</small> }
+      </label>
+      <label>
+        Data de nascimento *
+        <input type="date" formControlName="dataNascimento" />
+        @if (invalido('dataNascimento')) { <small class="campo-erro">Informe a data.</small> }
+      </label>
+      <label>
+        Telefone (DDD + número)
+        <input formControlName="telefone" placeholder="99991234567" />
+        @if (invalido('telefone')) { <small class="campo-erro">Só números, com DDD.</small> }
+      </label>
+      <label>
+        E-mail
+        <input type="email" formControlName="email" />
+        @if (invalido('email')) { <small class="campo-erro">E-mail inválido.</small> }
+      </label>
+    </div>
+    <div class="botoes">
+      <button type="button" class="secundario" (click)="fechar()">Cancelar</button>
+      <button type="submit" class="primario" [disabled]="salvando()">Salvar</button>
+    </div>
+  </form>
+}
+
+<div class="painel tabela-rolavel">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>Nascimento</th>
+        <th>Contato</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of pacientes(); track p.id) {
+        <tr>
+          <td>{{ p.nome }}</td>
+          <td>{{ formatarCpf(p.cpf) }}</td>
+          <td>{{ p.dataNascimento + 'T00:00:00' | date: 'dd/MM/yyyy' }}</td>
+          <td class="suave">{{ p.telefone ?? '' }} {{ p.email ?? '' }}</td>
+          <td class="acoes">
+            <button type="button" class="secundario" (click)="editar(p)">Editar</button>
+            @if (auth.ehAdmin()) {
+              <button type="button" class="perigo" (click)="excluir(p)">Excluir</button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5" class="suave centro">Nenhum paciente encontrado.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

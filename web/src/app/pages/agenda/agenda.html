@@ -1,0 +1,75 @@
+<section class="cabecalho">
+  <div>
+    <h1>Agenda do dia</h1>
+    <p class="suave">{{ data() + 'T00:00:00' | date: "EEEE, d 'de' MMMM 'de' y" }}</p>
+  </div>
+  <a routerLink="/agendamentos/novo" class="botao primario">+ Novo agendamento</a>
+</section>
+
+<section class="filtros">
+  <div class="navegacao-dia">
+    <button type="button" class="secundario" (click)="mudarDia(-1)" aria-label="Dia anterior">‹</button>
+    <input type="date" [ngModel]="data()" (ngModelChange)="data.set($event); carregar()" aria-label="Data" />
+    <button type="button" class="secundario" (click)="mudarDia(1)" aria-label="Próximo dia">›</button>
+    <button type="button" class="secundario" (click)="irParaHoje()">Hoje</button>
+  </div>
+  <label class="em-linha">
+    Status
+    <select [ngModel]="filtroStatus()" (ngModelChange)="filtroStatus.set($event); carregar()">
+      <option value="">Todos</option>
+      @for (s of todosStatus; track s) {
+        <option [value]="s">{{ statusLegivel[s] }}</option>
+      }
+    </select>
+  </label>
+</section>
+
+<section class="resumo">
+  <div><strong>{{ resumo().total }}</strong> exames</div>
+  <div><strong>{{ resumo().pendentes }}</strong> a confirmar</div>
+  <div><strong>{{ resumo().confirmados }}</strong> confirmados</div>
+  <div><strong>{{ resumo().realizados }}</strong> realizados</div>
+</section>
+
+@if (erro()) {
+  <p class="alerta erro" role="alert">{{ erro() }}</p>
+}
+
+@if (carregando()) {
+  <p class="suave">Carregando…</p>
+} @else {
+  <ul class="lista">
+    @for (a of agendamentos(); track a.id) {
+      <li class="item" [class.cancelado]="a.status === 'CANCELADO'">
+        <div class="hora">
+          <strong>{{ a.dataHora | date: 'HH:mm' }}</strong>
+          <span>até {{ a.dataHoraFim | date: 'HH:mm' }}</span>
+        </div>
+        <div class="dados">
+          <strong>{{ a.pacienteNome }}</strong>
+          <span>
+            {{ a.tipoExameDescricao }}
+            @if (a.comContraste) {
+              <span class="etiqueta contraste">com contraste</span>
+            }
+          </span>
+          @if (a.observacoes) {
+            <small class="suave">{{ a.observacoes }}</small>
+          }
+        </div>
+        <span class="status" [attr.data-status]="a.status">{{ statusLegivel[a.status] }}</span>
+        <div class="acoes">
+          @if (a.status === 'AGENDADO') {
+            <button type="button" class="secundario" (click)="acao(a, 'confirmar')">Confirmar</button>
+          }
+          @if (a.status === 'AGENDADO' || a.status === 'CONFIRMADO') {
+            <button type="button" class="secundario" (click)="acao(a, 'realizar')">Realizado</button>
+            <button type="button" class="perigo" (click)="acao(a, 'cancelar')">Cancelar</button>
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="vazio">Nenhum exame neste dia.</li>
+    }
+  </ul>
+}

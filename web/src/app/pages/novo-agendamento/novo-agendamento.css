@@ -1,0 +1,9 @@
+form { display: grid; gap: 1rem; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.horarios { border: 1px solid var(--cor-borda); border-radius: 8px; padding: 0.75rem 1rem 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.horarios legend { padding: 0 0.25rem; font-weight: 600; font-size: 0.9rem; }
+.horarios p { margin: 0; }
+.horario { background: var(--cor-fundo); border: 1px solid var(--cor-borda); color: var(--cor-texto); padding: 0.35rem 0.7rem; font-variant-numeric: tabular-nums; }
+.horario:hover { border-color: var(--cor-primaria); }
+.horario.escolhido { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; }
+.botoes { display: flex; justify-content: flex-end; gap: 0.5rem; }
